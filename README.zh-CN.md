@@ -45,6 +45,8 @@
 
 Claude 调用 Codex 前会先说明使用的模型，调用失败时会明确说明这次没有经过 Codex 审查。脚本默认使用 Codex 公开列表中优先级最高的模型，推理强度由 Claude 根据任务决定。
 
+脚本不读取你的 Codex `config.toml`，所以那里开启的 fast mode 不会生效。要使用 Codex 的 Fast 服务层级，请直接说明，例如“用 fast mode 让 Codex 审查”。速度更快，但会消耗更多套餐额度。
+
 ## 更新
 
 在终端中运行：

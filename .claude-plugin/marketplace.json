@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Let Claude Code call the Codex CLI to review, analyze and check work together.",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {

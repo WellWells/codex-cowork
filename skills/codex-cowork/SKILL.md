@@ -1,6 +1,7 @@
 ---
 name: codex-cowork
-description: Use when the user asks to work with Codex, wants a second opinion from another model, pastes Codex output, or asks Codex to review, brainstorm, or implement part of a task. Related terms include adversarial review, cross-review, 對抗式審查, 交叉審查, 雙核協作, 对抗式审查, 交叉审查, 双核协作, クロスレビュー.
+description: Ask the Codex CLI to review, analyze, brainstorm or implement part of a task, then verify each finding. Use when the user asks to work with Codex, wants a second opinion from another model, or pastes Codex output.
+when_to_use: Related terms include adversarial review, cross-review, 對抗式審查, 交叉審查, 雙核協作, 对抗式审查, 交叉审查, 双核协作, クロスレビュー.
 ---
 
 # Codex Cowork
@@ -69,6 +70,7 @@ When a task falls between two levels, weigh the cost of a mistake and pick the h
 
 - Run `high` and above with `run_in_background`.
 - Add `--web` when Codex needs current information.
+- Add `--fast` only when the user asks for Codex's fast mode or Fast tier; it is faster but uses more of their plan's usage. Keep passing it on each resume of that session. The user's own fast mode setting does not apply, because the script ignores their config. If the model has no Fast tier, the script stops; tell the user and ask whether to run at standard speed.
 - Always call Codex through this script. The user's own Codex config may grant full access or connect other MCP servers; the script bypasses that config and checks the sandbox after each run.
 - In testing, the Windows `unelevated` sandbox blocks creating files but **does not block deletion**, even in read-only mode. The script adds a no-deletion rule to every prompt and warns when git status shows new deletions. If you see the warning, find out who deleted the files before deciding whether to restore them. Untracked and ignored files produce no warning.
 - Write mode requires a clean, linked git worktree. Commit between rounds so changes to tracked files can be restored. Git cannot recover untracked or ignored files.

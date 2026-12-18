@@ -45,6 +45,8 @@
 
 Claude 呼叫 Codex 前會先說出使用的型號，呼叫失敗時會明講這次沒有經過 Codex 審查。腳本預設使用 Codex 公開清單中優先順序最高的型號，推理強度由 Claude 依任務決定。
 
+腳本不讀你的 Codex `config.toml`，所以那裡開的 fast mode 不會生效。要用 Codex 的 Fast 服務層級，請直接說，例如「用 fast mode 請 Codex 審查」。速度較快，但會用掉較多方案額度。
+
 ## 更新
 
 在終端機執行：

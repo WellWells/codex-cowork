@@ -4,6 +4,7 @@
   python3 ask_codex.py --effort E --cd DIR --prompt-file F                 read-only
   python3 ask_codex.py --effort E --cd DIR --prompt-file F --resume ID     continue a session, still read-only
   python3 ask_codex.py --effort E --cd WORKTREE --prompt-file F --write    writable, linked git worktrees only
+  add --fast for the Fast service tier (faster, uses more of the plan's usage)
 """
 import argparse
 import json
@@ -18,6 +19,9 @@ import uuid
 # Turn off built-in tools that reach external services or the desktop
 DISABLED = ["apps", "plugins", "browser_use", "browser_use_external",
             "in_app_browser", "computer_use", "image_generation"]
+
+# The id `codex debug models` lists for the Fast tier ("fast" is its legacy name)
+FAST_TIER = "priority"
 
 # In testing, the Windows unelevated sandbox blocks creating files but not deleting them, so this is always appended
 NO_DELETE = """
@@ -94,6 +98,7 @@ def main():
     p.add_argument("--web", action="store_true", help="enable web search")
     p.add_argument("--effort", help="reasoning effort, required, chosen per task")
     p.add_argument("--model", help="use only when the user names a model")
+    p.add_argument("--fast", action="store_true", help="Fast service tier, use only when the user asks for it")
     a = p.parse_args()
 
     codex = shutil.which("codex") or die("codex command not found.")
@@ -105,6 +110,9 @@ def main():
     efforts = [x["effort"] for x in model["supported_reasoning_levels"]]
     if a.effort not in efforts:
         die(f"Set the reasoning effort with --effort. {model['slug']} supports: {', '.join(efforts)}")
+    # Codex only warns about a tier the model does not offer, then silently runs at the standard speed
+    if a.fast and FAST_TIER not in [t["id"] for t in model.get("service_tiers") or []]:
+        die(f"{model['slug']} has no Fast service tier; run again without --fast.")
 
     cwd = os.path.abspath(a.cd)
     if a.write:
@@ -130,6 +138,8 @@ def main():
                f'model_reasoning_effort="{a.effort}"',
                f'web_search="{"live" if a.web else "disabled"}"'):
         cmd += ["-c", kv]
+    if a.fast:
+        cmd += ["-c", f'service_tier="{FAST_TIER}"']
     cmd += ([a.resume] if a.resume else []) + ["-"]
 
     # The Store build of pwsh (WindowsApps) fails with "CreateProcessAsUserW failed: 5" in the writable sandbox;
@@ -171,7 +181,7 @@ def main():
     sid = re.search(r"^session id: (\S+)", log, re.M)
     blocked = len(re.findall(r"^\S+Z\s+ERROR codex_core::tools::router", log, re.M))
     blocked += len(re.findall(r"^bwrap: ", r.stderr.decode("utf-8", "replace"), re.M))
-    print(f"model: {spoken_name(model['slug'])} ({model['slug']}, {a.effort})")
+    print(f"model: {spoken_name(model['slug'])} ({model['slug']}, {a.effort}{', fast' if a.fast else ''})")
     print(f"sandbox: {sandbox}\nsession: {sid[1] if sid else 'unknown, cannot resume'}")
     if blocked:
         print(f"Note: {blocked} tool calls failed or were blocked by the sandbox; Codex may not have read everything.")

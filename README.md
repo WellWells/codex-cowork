@@ -45,6 +45,8 @@ Ask Claude to involve Codex, for example:
 
 Claude names the Codex model before calling it. If a call fails, Claude says Codex did not review the work. By default the script uses the highest-priority public Codex model, and Claude picks the reasoning effort for each task.
 
+The script ignores your Codex `config.toml`, including fast mode. To use Codex's Fast service tier, ask for it, for example "have Codex review this in fast mode". It is faster but uses more of your plan's usage.
+
 ## Update
 
 In a terminal:
