@@ -1,0 +1,11 @@
+{
+  "name": "codex-cowork",
+  "version": "1.0.0",
+  "description": "Claude Code calls the Codex CLI for adversarial review and joint analysis, then checks each finding itself.",
+  "author": {
+    "name": "WellsTsai"
+  },
+  "homepage": "https://wellstsai.com/post/claude-codex-cowork/",
+  "repository": "https://github.com/WellWells/codex-cowork",
+  "license": "MIT"
+}

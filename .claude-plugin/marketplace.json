@@ -1,0 +1,20 @@
+{
+  "name": "codex-cowork",
+  "owner": {
+    "name": "WellsTsai"
+  },
+  "metadata": {
+    "description": "Let Claude Code call the Codex CLI to review, analyze and check work together.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "codex-cowork",
+      "description": "Claude Code calls the Codex CLI for adversarial review and joint analysis, then checks each finding itself.",
+      "author": {
+        "name": "WellsTsai"
+      },
+      "source": "./"
+    }
+  ]
+}
