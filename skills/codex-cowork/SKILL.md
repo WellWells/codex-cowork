@@ -18,11 +18,11 @@ Reply in the user's language, and ask Codex to answer in that language too.
 
 Once sections 2 and 3 confirm Codex should be called and any required consent is given, look up the model and tell the user which model you will use, for example: "I'll ask Codex GPT-6.3-Astra to review this plan."
 
+The commands below use `python3`. On Windows, replace it with `python` from the first call: `python3` there is often a Microsoft Store placeholder that runs nothing and exits with code 49. If the command is missing, is that placeholder or is older than 3.7, try `python`, then `py -3`. Use the one that works for every later command.
+
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/scripts/ask_codex.py" --name
 ```
-
-If `python3` is missing or older than 3.7, try `python`, then `py -3`, and use the same one for every later command.
 
 By default the script picks the highest-priority public model from `codex debug models`. Add `--model` only when the user names a model, and pass the same value to the name lookup, the real call and every resume.
 
@@ -49,7 +49,7 @@ Codex can read any file on the computer, so the prompt must state which files it
 Use Write to save the prompt to the system temp folder as UTF-8, with a new file name each time, and pass it with `--prompt-file`:
 
 ```bash
-# read-only
+# read-only; on Windows use python, as in section 1
 python3 "${CLAUDE_SKILL_DIR}/scripts/ask_codex.py" --effort high --cd "project dir" --prompt-file "prompt file"
 ```
 
